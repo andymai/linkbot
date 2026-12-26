@@ -1,6 +1,4 @@
-FROM node:9-alpine
-
-RUN apk add --no-cache python sqlite build-base
+FROM node:26-slim
 
 # Create app directory
 WORKDIR /usr/src/app
@@ -8,7 +6,7 @@ WORKDIR /usr/src/app
 # Install app dependencies
 COPY package*.json ./
 
-RUN npm install
+RUN npm install --omit=dev
 
 # Bundle app source
 COPY . .
